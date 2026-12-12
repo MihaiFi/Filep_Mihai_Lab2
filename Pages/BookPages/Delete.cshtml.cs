@@ -1,10 +1,12 @@
+using Filep_Mihai_Lab2.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using Filep_Mihai_Lab2.Models;
 
 namespace Filep_Mihai_Lab2.Pages.BookPages;
 
+[Authorize(Roles = "Admin")]
 public class DeleteModel : PageModel
 {
     private readonly Filep_Mihai_Lab2Context _context;
