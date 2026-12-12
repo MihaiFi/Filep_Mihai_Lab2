@@ -1,12 +1,19 @@
 using Filep_Mihai_Lab2;
 using Microsoft.EntityFrameworkCore;
+using Filep_Mihai_Lab2.Data;
+using Microsoft.AspNetCore.Identity;
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("Filep_Mihai_Lab2Context") ?? throw new InvalidOperationException("Connection string 'Filep_Mihai_Lab2Context' not found.");
 
 builder.Services.AddDbContext<Filep_Mihai_Lab2Context>(options => options.UseSqlServer(connectionString));
 
+builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = true).AddEntityFrameworkStores<LibraryIdentityContext>();
+
 // Add services to the container.
 builder.Services.AddRazorPages();
+
+builder.Services.AddDbContext<LibraryIdentityContext>(options =>
+options.UseSqlServer(builder.Configuration.GetConnectionString("Filep_Mihai_Lab2Context") ?? throw new InvalidOperationException("Connection string 'Filep_Mihai_Lab2Context' not found.")));
 
 var app = builder.Build();
 
